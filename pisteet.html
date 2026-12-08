@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pisteet | Kielipeli</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sivu">
+    <header>
+      <div class="logo">
+        <img src="media/Kielipeli.png" alt="" width="56" height="56">
+        <span>Kielipeli</span>
+      </div>
+      <nav aria-label="Päänavigaatio">
+        <a href="index.html">Etusivu</a>
+        <a href="infosivu.html">Tietoa</a>
+        <a href="pisteet.html" aria-current="page">Pisteet</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Pisteet</h1>
+      <section class="sisalto" aria-label="Pelien pisteet">
+        <ul>
+          <li>Lausepeli: <span id="tulos1">Ei pelattu</span></li>
+          <li>Tunnepolku: <span id="tulos2">Ei pelattu</span></li>
+          <li>Numeromuistipeli: <span id="tulos3">Ei pelattu</span></li>
+          <li>Hedelmäjahti: <span id="tulos4">Ei pelattu</span></li>
+          <li>Sanasilta: <span id="tulos5">Ei pelattu</span></li>
+        </ul>
+
+        <p><strong id="yhteispisteet">Yhteispisteet: 0 / 50</strong></p>
+        
+        <!-- Pisteiden nollauspainike -->
+        <button id="nollaaPisteet" type="button">Nollaa pisteet</button>
+
+        <p id="pisteiden-tila" role="status" hidden></p>
+      </section>
+    </main>
+
+    <footer><p>Ryhmä 7 · Kielipeli</p></footer>
+  </div>
+
+  <script>
+    // Pisteiden laskenta
+    function naytaPisteet() {
+      let yhteispisteet = 0;
+      const tila = document.querySelector("#pisteiden-tila");
+
+      try {
+        for (let i = 1; i <= 5; i++) {
+          const tallennettu = localStorage.getItem("pisteet" + i);
+          const tulos = document.querySelector("#tulos" + i);
+          const pisteet = Number(tallennettu);
+
+          // Puuttuva tulos ja nolla pistettä ovat eri asioita.
+          if (
+            tallennettu !== null &&
+            tallennettu.trim() !== "" &&
+            Number.isInteger(pisteet) &&
+            pisteet >= 0 &&
+            pisteet <= 10
+          ) {
+            tulos.textContent = `${pisteet} / 10`;
+            yhteispisteet += pisteet;
+          } else {
+            tulos.textContent = "Ei pelattu";
+          }
+        }
+
+        document.querySelector("#yhteispisteet").textContent =
+          `Yhteispisteet: ${yhteispisteet} / 50`;
+        tila.hidden = true;
+      } catch {
+        tila.textContent = "Tallennettuja pisteitä ei voitu lukea.";
+        tila.hidden = false;
+      }
+    }
+
+    // Näytetään pisteet sivulle saavuttaessa.
+    window.addEventListener("pageshow", naytaPisteet);
+
+    // Päivitetään pisteet myös toiselta välilehdeltä tallennettaessa.
+    window.addEventListener("storage", naytaPisteet);
+
+// Nollataan kaikkien pelien pisteet.
+document.querySelector("#nollaaPisteet").addEventListener("click", () => {
+  for (let i = 1; i <= 5; i++) {
+    localStorage.removeItem("pisteet" + i);
+  }
+
+  naytaPisteet();
+});
+  </script>
+</body>
+</html>
