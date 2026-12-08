@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numeromuistipeli | Kielipeli</title>
+  <meta name="description" content="Harjoittele englannin numeroita nollasta yhdeksään. Etsi korttiparit ja valitse kullekin numerolle oikea englanninkielinen sana.">
+  <link rel="icon" type="image/png" href="../media/Kielipeli.png">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="peli3">
+  <div class="sivu">
+    <header>
+      <div class="logo">
+        <img src="../media/Kielipeli.png" alt="" width="56" height="56">
+        <span>Kielipeli</span>
+      </div>
+      <nav aria-label="Päänavigaatio">
+        <a href="../index.html">Etusivu</a>
+        <a href="../infosivu.html">Tietoa</a>
+        <a href="../pisteet.html">Pisteet</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Numeromuistipeli</h1>
+      <!-- Peliohjeiden näyttäminen ennen ensimmäistä kierrosta. -->
+      <section id="peliohjeet" class="sisalto" aria-labelledby="peliohjeiden-otsikko">
+        <h2 id="peliohjeiden-otsikko">Näin pelaat</h2>
+        <ol>
+          <li>Käännä kaksi korttia. Jos numerot ovat eri, kortit kääntyvät takaisin.</li>
+          <li>Kun löydät kaksi samaa numeroa, valitse listalta numeron nimi englanniksi. Esimerkiksi 3 on <span lang="en">three</span>.</li>
+          <li>Saat jokaisesta oikeasta sanavalinnasta yhden pisteen. Peli päättyy, kun olet vastannut kaikkien kymmenen parin sanatehtäviin.</li>
+        </ol>
+        <button type="button" id="aloita-peli">Aloita peli</button>
+      </section>
+      <!-- Numeromuistipelin GitHub-pohja.
+           Lähde: Tania Rascia, https://github.com/taniarascia/memory
+           Versio: 4c991ddb6b7db2f72945b09d9c8e82af6356482b
+           Lisenssi: MIT, ../javascript/peli3-LICENSE. -->
+      <div class="numeromuistipeli" id="pelialue" role="region" aria-label="Pelialue" tabindex="-1" hidden>
+        <!-- Kierroksen pisteet, eteneminen ja uudelleenaloitus. -->
+        <div class="pelikerran-tiedot">
+          <p id="pelikerran-pisteet" role="status">Pisteet: 0/10</p>
+          <div class="pelikerran-painikkeet">
+            <!-- Pelin äänet voi mykistää myös kesken kierroksen. -->
+            <button type="button" id="pelin-aanet" aria-label="Pelin äänet" aria-pressed="true">Äänet</button>
+            <button type="button" id="aloita-alusta">Aloita alusta</button>
+          </div>
+        </div>
+        <div class="etenemispalkki" role="group" aria-label="Sanavastausten eteneminen">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="pelin-asettelu">
+          <div id="game">
+            <div id="pelin-lopputulos" hidden>
+              <h2 id="lopputuloksen-pisteet" tabindex="-1">Pelin tulos</h2>
+              <button type="button" id="pelaa-uudelleen">Pelaa uudelleen</button>
+            </div>
+          </div>
+          <div>
+            <p id="sanavalintaohje" role="status"></p>
+            <div class="vastausalue" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer><p>Ryhmä 7 · Kielipeli</p></footer>
+  </div>
+  <script src="../javascript/peli3.js"></script>
+</body>
+</html>

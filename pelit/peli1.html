@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lausepeli | Kielipeli</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../javascript/peli1.js" defer></script>
+</head>
+<body class="peli1">
+  <div class="sivu">
+    <header>
+      <div class="logo">
+        <img src="../media/Kielipeli.png" alt="" width="56" height="56">
+        <span>Kielipeli</span>
+      </div>
+      <nav aria-label="Päänavigaatio">
+        <a href="../index.html">Etusivu</a>
+        <a href="../infosivu.html">Tietoa</a>
+        <a href="../pisteet.html">Pisteet</a>
+      </nav>
+    </header>
+<main>
+  <h1>Lausepeli</h1>
+  <p>Täydennä lauseesta puuttuva sana annetuista vaihtoehdoista.</p>
+
+  <div id="aloitus">
+    <p>
+      Pelissä on 10 tehtävää. Suomenkielinen lause ja kuva
+      auttavat vastaamisessa.
+    </p>
+    <button id="aloita" type="button" tabindex="-1">
+      Aloita peli
+    </button>
+  </div>
+
+  <section class="sisalto" id="pelialue" aria-label="Lausepeli" hidden>
+    <h2 id="tehtavan-numero"></h2>
+
+    <div id="tehtavan-sisalto">
+      <div>
+        <p id="suomennos"></p>
+        <p id="lause" lang="en"></p>
+      </div>
+
+      <img
+        id="tehtavan-kuva"
+        src="../media/lausepeli/kissa.png"
+        alt="Kissa"
+        width="120"
+        height="120"
+      >
+    </div>
+
+    <div id="vaihtoehdot" lang="en">
+      <button type="button" tabindex="-1" disabled></button>
+      <button type="button" tabindex="-1" disabled></button>
+      <button type="button" tabindex="-1" disabled></button>
+    </div>
+
+    <p id="palaute" role="status"></p>
+
+<div class="pelipainikkeet">
+  <button id="seuraava" type="button" tabindex="-1" disabled>
+    Seuraava tehtävä
+  </button>
+
+  <button id="pelaa-uudelleen" type="button" tabindex="-1" hidden>
+    Pelaa uudelleen
+  </button>
+</div>
+
+    <p id="pisteet" hidden>Pisteet: 0 / 10</p>
+
+  </section>
+</main>
+    <footer><p>Ryhmä 7 · Kielipeli</p></footer>
+  </div>
+</body>
+</html>

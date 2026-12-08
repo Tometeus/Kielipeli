@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hedelmäjahti | Kielipeli</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="peli4">
+  <div class="sivu">
+    <header>
+
+      <!-- Hedelmäjahdin etusivukuva piirretty Kritalla by Johanna -->
+      <div class="logo">
+        <img src="../media/Kielipeli.png" alt="" width="56" height="56">
+        <span>Kielipeli</span>
+      </div>
+
+      <nav aria-label="Päänavigaatio">
+        <a href="../index.html">Etusivu</a>
+        <a href="../infosivu.html">Tietoa</a>
+        <a href="../pisteet.html">Pisteet</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Hedelmäjahti</h1>
+      <p>Osaatko tunnistaa hedelmät ja ratkaista niiden englanninkieliset nimet?</p>
+
+      <section class="sisalto" aria-label="Pelialue">
+
+        <!-- Peli 4: Aloitusnäkymä -->
+        <div id="hedelmajahti-aloitus">
+          <h2>Peliohjeet</h2>
+
+          <p>
+            Katso hedelmän kuvaa ja järjestä sekoitetut
+            kirjaimet oikeaan järjestykseen.
+          </p>
+
+          <p>
+            Pelissä on 10 tehtävää. Saat pisteen, kun vastaat oikein
+            ensimmäisellä yrityksellä. Väärän vastauksen jälkeen
+            voit yrittää uudelleen ilman pistettä.
+          </p>
+
+        </div>
+
+        <!-- Peli 4: Varsinainen pelinäkymä -->
+        <div id="hedelmajahti-peli" hidden>
+
+          <!-- Pelin eteneminen ja pisteet -->
+          <div class="hedelmajahti-tilanne">
+            <p id="hedelmajahti-tehtava">Hedelmä 1/10</p>
+            <p id="hedelmajahti-pisteet">Pisteet: 0/10</p>
+          </div>
+
+          <div class="hedelmajahti-pelialue">
+
+            <!-- Hedelmän emoji vasemmalla -->
+            <div class="hedelmajahti-kuva">
+              <span id="hedelmajahti-hedelmakuva"></span>
+            </div>
+
+            <!-- Kirjaintehtävä oikealla -->
+            <div class="hedelmajahti-tehtava">
+              <h2>Mikä hedelmä on englanniksi?</h2>
+
+              <!-- Vastausruudut -->
+              <div id="hedelmajahti-vastaus" class="hedelmajahti-vastaus" aria-label="Muodostettava sana">
+              </div>
+
+              <!-- Sekoitettu kirjainvalikoima -->
+              <div id="hedelmajahti-kirjaimet" class="hedelmajahti-kirjaimet" aria-label="Valittavat kirjaimet">
+              </div>
+
+
+              <!-- Pelin painikkeet -->
+              <div class="hedelmajahti-painikkeet">
+                <button type="button" id="hedelmajahti-tarkista">
+                  Tarkista
+                </button>
+
+                <button type="button" id="hedelmajahti-tyhjenna">
+                  Tyhjennä
+                </button>
+
+                <button type="button" id="hedelmajahti-seuraava" hidden>
+                  Seuraava hedelmä
+                </button>
+              </div>
+
+              <!-- Palaute vastauksesta -->
+              <p id="hedelmajahti-palaute" role="status" aria-live="polite"></p>
+
+              <!-- Lopputulos palautteen tilalle -->
+              <div id="hedelmajahti-lopputulos" hidden>
+                <h2>🏆 Hedelmäjahti päättyi!</h2>
+
+                <p id="hedelmajahti-tulos"></p>
+
+                <div class="hedelmajahti-loppupainikkeet">
+                  <button type="button" id="hedelmajahti-uudelleen">
+                    Pelaa uudelleen
+                  </button>
+
+                  <a href="../pisteet.html" class="hedelmajahti-pistelinkki">
+                    Katso yhteispisteet
+                  </a>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+
+          <!-- Pelin lopputulos -->
+          <div id="hedelmajahti-lopputulos" hidden>
+            <h2>🎉 Onnea! Peli päättyi!</h2>
+
+            <p id="hedelmajahti-tulos"></p>
+
+            <button type="button" id="hedelmajahti-uudelleen">
+              Pelaa uudelleen
+            </button>
+
+            <a href="../pisteet.html" class="hedelmajahti-pistelinkki">
+              Yhteiset pisteet
+            </a>
+          </div>
+
+      </section>
+
+      <!-- Painike Aloita peli -->
+      <button type="button" id="hedelmajahti-aloita">Aloita peli</button>
+    </main>
+    <footer>
+      <p>Ryhmä 7 · Kielipeli</p>
+    </footer>
+  </div>
+
+  <script src="../javascript/peli4.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunnepolku | Kielipeli</title>
+</head>
+<link rel="stylesheet" href="../css/style.css">
+<body class="peli2">
+
+    <div class="sivu">
+
+        <header>
+            <div class="logo">
+                <img src="../media/Kielipeli.png" alt="" width="56" height="56">
+                <span>Kielipeli</span>
+            </div>
+
+            <nav aria-label="Päänavigaatio">
+                <a href="../index.html">Etusivu</a>
+                <a href="../infosivu.html">Tietoa</a>
+                <a href="../pisteet.html">Pisteet</a>
+            </nav>
+        </header>
+
+        <main>
+            <h1>Tunnepolku</h1>
+
+            <section class="sisalto" aria-label="Pelin sisältö">
+
+                <p>Tervetuloa pelaamaan Tunnepolkua!</p>
+
+                <!-- Pelin sisältö lisätään tähän myöhemmin. -->
+
+                <h2>Peliohjeet</h2>
+
+                <p> Pelaajan pitää tunnistaa mitä tunnetta kuva esittää ja valita kolmesta 
+                    englannin kielisestä sanasta oikea sitä kuvaava vaihtoehto.
+                </p>
+                
+                <p> Pelissä on 10 tehtävää ja oikeasta vastauksesta saa ensimmäisellä
+                    yrityksellä 1 pisteen. Väärästä vastauksesta tulee 0 pistettä,
+                    jonka jälkeen oikea vastaus näytetään. Pelin lopussa näytetään saatujen
+                    pisteiden määrä ja sen jälkeen pelin voi aloittaa alusta.
+                </p>
+
+                <button id="aloitaNappi">Aloita peli</button>
+
+                <!-- Pelin kysymysnäkymä -->
+
+                <div id="kysymys" hidden>
+
+                    <h2 id="kysymysNumero">1. kysymys</h2>
+
+                    <p id="kysymysTeksti">Mikä tunne kuvassa on?</p>
+
+                    <img id="tunnekuva"
+                        src="..//media/peli2/yamu_jay-ai-generated-9233075.jpg"
+                        alt="Iloinen">
+
+                    <div id="vastausVaihtoehdot">
+
+                        <button class="vastaus">Sad</button>
+                        <button class="vastaus">Angry</button>
+                        <button class="vastaus">Happy</button>
+                    </div>
+
+                    <p id="vastausPalaute"></p>
+
+                    <button id="seuraavaNappi" hidden>Seuraava kysymys</button>
+
+                </div>
+
+                <!-- Pelin pistenäkymä -->
+
+                <div id="pelinPisteet" hidden>
+
+                    <h2>Peli päättyi</h2>
+
+                    <p>Sait yhteensä:</p>
+                    <p id="pisteet"> 0/10 pistettä</p>
+
+                    <button id="pelaaUudelleen">Pelaa uudelleen</button>
+
+                </div>
+
+                <script src="../javascript/peli2.js"></script>
+            </section>
+        </main>
+
+        <footer>
+            <p>Ryhmä 7 · Kielipeli</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

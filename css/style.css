@@ -1,0 +1,757 @@
+/* Yhteinen CSS kaikille sivuille ja peleille. */
+
+/* Väripaletti */
+:root {
+  --punainen: #EC5D54;
+  --vihrea: #027869;
+  --beige: #FCE9D1;
+  --ruskea: #DEB898;
+  --teksti: #222222;
+  --valkoinen: white;
+}
+
+/* Fontit */
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fontit/Fredoka.ttf");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fontit/Nunito.ttf");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* Sivun perusasetukset. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 0;
+  background: var(--beige);
+  color: var(--teksti);
+  font-family: "Nunito";
+  font-size: 18px;
+  line-height: 1.6;
+}
+.sivu {
+  display: flex;
+  flex-direction: column;
+  width: 92%;
+  max-width: 2400px;
+  min-height: 90vh;
+  margin: 0 auto;
+  border: 2px solid var(--ruskea);
+  border-radius: 12px;
+  background: var(--valkoinen);
+}
+h1, h2, button, .logo, nav a {
+  font-family: "Fredoka";
+  font-weight: 500;
+  line-height: 1.25;
+}
+h1 { margin: 0 0 12px; color: var(--vihrea); font-size: 36px; }
+h2 { font-size: 26px; }
+p { margin: 0 0 24px; }
+a { color: var(--vihrea); }
+:focus-visible { outline: 3px solid var(--vihrea); outline-offset: 4px; }
+
+/* Ylätunniste ja yhteinen navigaatio. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 4px solid var(--punainen);
+}
+.logo { display: flex; align-items: center; gap: 12px; color: var(--vihrea); font-size: 32px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { padding: 12px 16px; border-radius: 8px; text-decoration: none; }
+nav a:hover { background: var(--beige); text-decoration: underline; }
+nav a[aria-current="page"] { background: var(--vihrea); color: var(--valkoinen); }
+main { flex: 1; padding: 24px; }
+
+/* Etusivun pelipaikat. */
+.pelit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin: 32px 0;
+  padding: 0;
+  list-style: none;
+}
+.pelilinkki { display: block; text-decoration: none; }
+.pelilinkki:hover h2 { text-decoration: underline; }
+.pelikuva {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--vihrea);
+  border-radius: 8px;
+  background: var(--beige);
+  object-fit: cover;
+}
+.pelit h2 { margin: 12px 0 4px; color: var(--vihrea); overflow-wrap: anywhere; }
+.pelit p { margin: 0; }
+.ala-otsikko .pelikuva { border-color: var(--ruskea); background: var(--ruskea); }
+
+/* Sisältöalue infosivulle, pisteille ja pelille. */
+.sisalto { min-height: 300px; margin: 24px 0; padding: 24px; border: 2px solid var(--ruskea); border-radius: 8px; }
+button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--vihrea);
+  color: var(--valkoinen);
+  font-size: 20px;
+  cursor: pointer;
+}
+button:hover { background: var(--beige); color: var(--vihrea); }
+button:disabled { background: var(--ruskea); color: var(--teksti); cursor: default; }
+footer { padding: 16px 24px; border-radius: 0 0 10px 10px; background: var(--beige); }
+footer p { margin: 0; text-align: center; }
+
+/* Puhelin: pienemmät reunavälit. Pelit siirtyvät allekkain. */
+@media (max-width: 600px) {
+  body { padding: 12px 0; }
+  .sivu { width: 94%; }
+  header, main, .sisalto { padding: 16px; }
+  h1 { font-size: 30px; }
+}
+
+/* Pelikohtaiset tyylit tämän alle */
+
+/* Peli 3 tyylit */
+
+.peli3 #peliohjeet {
+  min-height: 0;
+  max-width: 760px;
+  background: #fffaf3;
+}
+
+.peli3 #peliohjeet h2,
+.peli3 #lopputuloksen-pisteet {
+  margin: 0 0 12px;
+  color: var(--vihrea);
+}
+
+.peli3 #peliohjeet ol {
+  margin: 0 0 20px;
+  padding-left: 1.5em;
+}
+
+.peli3 #peliohjeet li + li {
+  margin-top: 8px;
+}
+
+/* Pieni saavutettavuus-säätö. */
+.peli3 #aloita-peli {
+  border-radius: 999px;
+  background: #bd382e;
+  color: var(--valkoinen);
+}
+
+.peli3 #aloita-peli:hover {
+  background: #a52e26;
+}
+
+.peli3 #pelaa-uudelleen {
+  border-radius: 999px;
+  background: var(--punainen);
+  color: var(--teksti);
+}
+
+.peli3 #pelaa-uudelleen:hover {
+  background: #ffd5cc;
+}
+
+.peli3 .numeromuistipeli {
+  max-width: 1050px;
+  margin: 24px auto 0;
+  padding: clamp(12px, 3vw, 24px);
+  border: 2px solid var(--ruskea);
+  border-radius: 16px;
+  background: #fffaf3;
+}
+
+.peli3 .pelikerran-tiedot,
+.peli3 .pelikerran-painikkeet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.peli3 .pelikerran-tiedot {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.peli3 #pelikerran-pisteet {
+  margin: 0;
+  color: var(--vihrea);
+  font: 600 1.25rem "Fredoka", sans-serif;
+}
+
+.peli3 .pelikerran-painikkeet button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--vihrea);
+  border-radius: 999px;
+  background: var(--valkoinen);
+  color: var(--vihrea);
+  font-size: 1rem;
+}
+
+.peli3 .pelikerran-painikkeet button:hover {
+  background: var(--beige);
+}
+
+.peli3 #pelin-aanet::after {
+  content: " päällä";
+}
+
+.peli3 #pelin-aanet[aria-pressed="false"]::after {
+  content: " pois";
+}
+
+.peli3 .etenemispalkki {
+  display: flex;
+  justify-content: center;
+  gap: clamp(3px, 1vw, 10px);
+  margin-bottom: 16px;
+  padding: 8px;
+  border: 1px solid var(--ruskea);
+  border-radius: 999px;
+  background: var(--valkoinen);
+}
+
+.peli3 .etenemispalkki span {
+  display: grid;
+  place-items: center;
+  width: clamp(16px, 4vw, 24px);
+  aspect-ratio: 1;
+  border: 1px solid var(--ruskea);
+  border-radius: 50%;
+  background: var(--beige);
+  font: 700 0.875rem/1 "Nunito", sans-serif;
+}
+
+.peli3 .etenemispalkki .oikein {
+  border-color: var(--vihrea);
+  background: var(--vihrea);
+  color: var(--valkoinen);
+}
+
+.peli3 .etenemispalkki .vaarin {
+  border-color: #b42c22;
+  background: var(--punainen);
+  color: var(--valkoinen);
+}
+
+.peli3 .pelin-asettelu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 24%);
+  align-items: start;
+  gap: 16px;
+}
+
+.peli3 .grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 1.3vw, 14px);
+  padding: clamp(8px, 1.6vw, 18px);
+  border: 1px solid var(--ruskea);
+  border-radius: 16px;
+  background: var(--beige) url('../media/Peli3-tausta-v2.png') center / cover no-repeat;
+}
+
+.peli3 .grid[hidden] {
+  display: none;
+}
+
+.peli3 .card {
+  position: relative;
+  aspect-ratio: 1;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.4s;
+}
+
+.peli3 .front,
+.peli3 .back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--vihrea);
+  border-radius: 12px;
+  backface-visibility: hidden;
+  font: 600 clamp(1.5rem, 5vw, 3.5rem)/1 "Fredoka", sans-serif;
+}
+
+.peli3 .front {
+  background-color: var(--vihrea);
+  background-image:
+    radial-gradient(circle at center, #fffaf3 0 34%, transparent 35%),
+    radial-gradient(circle, rgb(255 255 255 / 27%) 1px, transparent 1.5px),
+    linear-gradient(145deg, var(--vihrea), #04594f);
+  background-size: 100% 100%, 12px 12px, 100% 100%;
+  color: var(--vihrea);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 22%), 0 2px 3px rgb(34 34 34 / 16%);
+}
+
+.peli3 .back {
+  background: var(--valkoinen);
+  color: var(--vihrea);
+  box-shadow: 0 2px 3px rgb(34 34 34 / 16%);
+  transform: rotateY(180deg);
+}
+
+.peli3 .card.selected {
+  transform: rotateY(180deg);
+}
+
+.peli3 .card.match {
+  visibility: hidden;
+}
+
+.peli3 #sanavalintaohje {
+  margin: 0;
+}
+
+.peli3 #sanavalintaohje:not(:empty) {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ruskea);
+  border-radius: 12px;
+  background: var(--beige);
+  font-weight: 700;
+}
+
+.peli3 .vastausalue {
+  display: grid;
+  gap: 8px;
+}
+
+.peli3 .vastausalue button {
+  position: relative;
+  min-height: 44px;
+  padding: 6px 24px;
+  border: 2px solid var(--vihrea);
+  border-radius: 14px;
+  background: var(--valkoinen);
+  color: var(--vihrea);
+  font-size: 1rem;
+}
+
+.peli3 .vastausalue button:enabled:hover {
+  background: var(--beige);
+}
+
+.peli3 .vastausalue button:disabled {
+  border-color: var(--ruskea);
+  background: #fffaf3;
+  color: var(--teksti);
+}
+
+.peli3 .vastausalue button.oikein,
+.peli3 #sanavalintaohje.oikein {
+  border-color: var(--vihrea);
+  background: #e6f4ce;
+  color: var(--teksti);
+}
+
+.peli3 .vastausalue button.vaarin,
+.peli3 #sanavalintaohje.vaarin {
+  border-color: #b42c22;
+  background: #ffe0db;
+  color: var(--teksti);
+}
+
+.peli3 .vastausalue button.oikein::after,
+.peli3 .vastausalue button.vaarin::after {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.peli3 .vastausalue button.oikein::after {
+  content: "✓";
+  color: var(--vihrea);
+}
+
+.peli3 .vastausalue button.vaarin::after {
+  content: "×";
+  color: #b42c22;
+}
+
+.peli3 .vastausalue button.korostus {
+  outline: 3px solid var(--vihrea);
+  animation: sanan-korostus 666.6667ms ease-in-out 3;
+}
+
+@keyframes sanan-korostus {
+  0%, 100% { outline-offset: 0; }
+  50% { outline-offset: 4px; }
+}
+
+.peli3 #pelin-lopputulos {
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--ruskea);
+  border-radius: 16px;
+  background: var(--valkoinen);
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .peli3 .pelin-asettelu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .peli3 .vastausalue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .peli3 .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peli3 .card {
+    transition: none;
+  }
+
+  .peli3 .vastausalue button.korostus {
+    animation: none;
+  }
+}
+
+/* Infosivun omat tyylit */
+
+.info-esittely h2,
+.info-ohjeet h2,
+.info-pisteet h2,
+.info-pelit h2 {
+  color: var(--vihrea);
+}
+
+.info-esittely p,
+.info-ohjeet p,
+.info-pisteet p,
+.info-pelit p {
+  max-width: 750px;
+}
+
+.info-esittely,
+.info-ohjeet,
+.info-pisteet,
+.info-pelit {
+  margin-bottom: 32px;
+}
+
+/* Peli 4 – Hedelmäjahti */
+
+/* Piilotetaan näkymät */
+.peli4 [hidden] {
+  display: none !important;
+}
+
+/* Tehtävänumero ja pisteet */
+.peli4 .hedelmajahti-tilanne {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Hedelmä vasemmalla ja tehtävä oikealla */
+.peli4 .hedelmajahti-pelialue {
+  display: flex;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Pelialueen korkeus pysyy samana */
+.peli4 .sisalto {
+  min-height: 420px;
+}
+
+/* Hedelmäjahdin etusivun kuva kokonaan näkyviin */
+.pelikuva.hedelmajahti-kuva {
+  object-fit: contain;
+}
+
+/* Kirjaintehtävää hieman ylemmäs */
+.peli4 .hedelmajahti-tehtava {
+  margin-top: -15px;
+}
+
+.peli4 .hedelmajahti-kuva,
+.peli4 .hedelmajahti-tehtava {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Hedelmän emoji */
+.peli4 .hedelmajahti-kuva span {
+  display: block;
+  font-size: 120px;
+  text-align: left;
+  margin-top: 25px;
+  margin-left: 60px;
+}
+
+/* Vastausruudut ja kirjainpainikkeet */
+.peli4 .hedelmajahti-vastaus,
+.peli4 .hedelmajahti-kirjaimet {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  margin: 16px 0;
+}
+
+/* Kirjainruutujen koko */
+.peli4 .hedelmajahti-ruutu,
+.peli4 .hedelmajahti-kirjain {
+  width: 44px;
+  height: 44px;
+  flex: 0 1 44px;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid var(--vihrea);
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Vastausruudut valkoisiksi */
+.peli4 .hedelmajahti-ruutu,
+.peli4 .hedelmajahti-ruutu:disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--valkoinen);
+  color: var(--teksti);
+}
+
+/* Palautteelle varataan tila */
+.peli4 #hedelmajahti-palaute {
+  height: 30px;
+  margin: 12px 0;
+}
+
+/* Painikkeille varataan oma tila */
+.peli4 .hedelmajahti-painikkeet {
+  min-height: 44px;
+}
+
+/* Lopputulos palautteen paikalla */
+.peli4 #hedelmajahti-lopputulos {
+  padding: 0;
+  text-align: left;
+}
+
+/* Lopputuloksen otsikko */
+.peli4 #hedelmajahti-lopputulos h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+/* Lopullinen pistemäärä */
+.peli4 #hedelmajahti-tulos {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--vihrea);
+  margin: 0 0 12px;
+}
+
+/* Lopputuloksen painikkeet */
+.peli4 .hedelmajahti-loppupainikkeet {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Yhteispisteisiin johtava linkki */
+.peli4 .hedelmajahti-pistelinkki {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--vihrea);
+  color: var(--valkoinen);
+  font-family: "Fredoka";
+  font-size: 20px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.peli4 .hedelmajahti-pistelinkki:hover {
+  background: var(--beige);
+  color: var(--vihrea);
+}
+
+/* Mobiilinäkymä */
+@media (max-width: 600px) {
+  .peli4 .hedelmajahti-pelialue {
+    flex-direction: column;
+  }
+
+  .peli4 .hedelmajahti-kuva span {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+/* Lausepelin tyylit */
+.peli1 main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.peli1 #pelialue h2 {
+  margin: 0 0 24px;
+  color: var(--vihrea);
+}
+.peli1 #suomennos {
+  margin-bottom: 12px;
+}
+.peli1 #lause {
+  margin-bottom: 28px;
+  font-size: 32px;
+  font-weight: 700;
+}
+.peli1 #vaihtoehdot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.peli1 #vaihtoehdot button {
+  min-height: 56px;
+  font-size: 22px;
+}
+.peli1 #palaute:empty {
+  display: none;
+}
+.peli1 .pelipainikkeet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.peli1 #pisteet {
+  margin: 0;
+  color: var(--vihrea);
+  font-weight: 700;
+}
+.peli1 #tehtavan-sisalto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.peli1 #tehtavan-sisalto #lause {
+  margin-bottom: 0;
+}
+.peli1 #tehtavan-kuva {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+/* Mobiili näytöt. */
+@media (max-width: 600px) {
+  .peli1 #vaihtoehdot {
+    grid-template-columns: 1fr;
+  }
+  .peli1 #lause {
+    font-size: 28px;
+  }
+  .peli1 #tehtavan-sisalto {
+    grid-template-columns: minmax(0, 1fr) 80px;
+  }
+  .peli1 #tehtavan-kuva {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* Peli 2 – Tunnepolku */
+.peli2 .tunnekuvat {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.peli2 .tunne {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.peli2 .tunne img {
+  width: 100%;
+  max-width: 250px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.peli2 .tunne button {
+  background-color: #027869;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Tunnepeli kuva */
+.peli2 #tunnekuva {
+  width: 100%;
+  max-width: 350px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Vastausvaihtoehdot */
+
+.peli2 .vastaus {
+  margin: 5px;
+  min-width: 120px;
+}
+
+/* Oikea vastaus */
+
+.peli2 .vastaus.oikea,
+.peli2 .vastaus.oikea:hover {
+  background-color: var(--vihrea);
+  color: var(--valkoinen);
+}
+
+/* Väärä vastaus */
+
+.peli2 .vastaus.vaarin,
+.peli2 .vastaus.vaarin:hover {
+  background-color: var(--punainen);
+  color: var(--valkoinen);
+}
+
+@media (max-width: 600px) {
+  .peli2 .tunnekuvat {
+      grid-template-columns: 1fr;
+  }
+}
